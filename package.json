@@ -1,23 +1,90 @@
 {
   "name": "jsonl-formatter",
-  "displayName": "jsonl-formatter",
+  "displayName": "JSONL Formatter",
   "description": "Format, pretty-print, and validate JSONL (JSON Lines) and NDJSON files in one click with clean indentation and syntax error highlighting.",
   "version": "0.0.1",
   "engines": {
     "vscode": "^1.150.0"
   },
   "categories": [
-    "Other"
+    "Formatters",
+    "Linters",
+    "Programming Languages"
   ],
-  "activationEvents": [],
+  "activationEvents": [
+    "onLanguage:jsonl",
+    "onLanguage:ndjson",
+    "onCommand:jsonl-formatter.prettyPrint",
+    "onCommand:jsonl-formatter.compact"
+  ],
   "main": "./dist/extension.js",
   "contributes": {
+    "languages": [
+      {
+        "id": "jsonl",
+        "aliases": [
+          "JSON Lines",
+          "JSONL",
+          "NDJSON",
+          "ndjson"
+        ],
+        "extensions": [
+          ".jsonl",
+          ".ndjson"
+        ]
+      }
+    ],
     "commands": [
       {
-        "command": "jsonl-formatter.helloWorld",
-        "title": "Hello World"
+        "command": "jsonl-formatter.prettyPrint",
+        "title": "Pretty-Print",
+        "category": "JSONL"
+      },
+      {
+        "command": "jsonl-formatter.compact",
+        "title": "Compact (One Line per Record)",
+        "category": "JSONL"
       }
-    ]
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "jsonl-formatter.prettyPrint",
+          "when": "resourceLangId == jsonl || resourceLangId == ndjson || resourceExtname == .jsonl || resourceExtname == .ndjson",
+          "group": "modification"
+        },
+        {
+          "command": "jsonl-formatter.compact",
+          "when": "resourceLangId == jsonl || resourceLangId == ndjson || resourceExtname == .jsonl || resourceExtname == .ndjson",
+          "group": "modification"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "JSONL Formatter",
+      "properties": {
+        "jsonlFormatter.tabSize": {
+          "type": "number",
+          "default": 2,
+          "minimum": 1,
+          "maximum": 16,
+          "markdownDescription": "Number of spaces used for indentation when pretty-printing JSONL/NDJSON records."
+        },
+        "jsonlFormatter.mode": {
+          "type": "string",
+          "enum": [
+            "pretty",
+            "compact"
+          ],
+          "enumDescriptions": [
+            "Pretty-print each record over multiple indented lines, separated by a blank line.",
+            "Re-serialize each record as a single line (valid JSONL/NDJSON)."
+          ],
+          "default": "pretty",
+          "markdownDescription": "Default formatting mode used by **Format Document** (`Shift+Alt+F`) and **Format Selection**."
+        }
+      }
+    }
   },
   "scripts": {
     "vscode:prepublish": "pnpm run package",
