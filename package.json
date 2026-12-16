@@ -2,9 +2,23 @@
   "name": "jsonl-formatter",
   "displayName": "JSONL Formatter",
   "description": "Format, pretty-print, and validate JSONL (JSON Lines) and NDJSON files in one click with clean indentation and syntax error highlighting.",
-  "version": "0.0.1",
+  "version": "1.0.0",
+  "publisher": "Elchedli",
+  "icon": "icon.jpg",
+  "license": "MIT",
+  "keywords": [
+    "jsonl",
+    "json formatter",
+    "formatter",
+    "jsonl linter",
+    "pretty jsonl"  
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Elchedli/jsonl-formatter"
+  },
   "engines": {
-    "vscode": "^1.150.0"
+    "vscode": "*"
   },
   "categories": [
     "Formatters",
@@ -13,9 +27,7 @@
   ],
   "activationEvents": [
     "onLanguage:jsonl",
-    "onLanguage:ndjson",
-    "onCommand:jsonl-formatter.prettyPrint",
-    "onCommand:jsonl-formatter.compact"
+    "onLanguage:ndjson"
   ],
   "main": "./dist/extension.js",
   "contributes": {
