@@ -1,6 +1,6 @@
 {
   "name": "jsonl-formatter",
-  "displayName": "JSONL Formatter",
+  "displayName": "JSONL Pretty Formatter",
   "description": "Format, pretty-print, and validate JSONL (JSON Lines) and NDJSON files in one click with clean indentation and syntax error highlighting.",
   "version": "1.0.0",
   "publisher": "Elchedli",
